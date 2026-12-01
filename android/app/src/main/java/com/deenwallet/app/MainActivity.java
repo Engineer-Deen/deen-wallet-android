@@ -34,6 +34,7 @@ public class MainActivity extends BridgeActivity {
         WebView webView = bridge.getWebView();
 
         webView.setBackgroundColor(Color.parseColor("#0D0D0D"));
+        webView.getSettings().setTextZoom(100);   // ignore the phone's font-size setting so text stays at the designed size
 
         offlineBackCallback = new OnBackPressedCallback(false) {
             @Override
@@ -107,6 +108,10 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onResume() {
         super.onResume();
+
+        if (getBridge() != null && getBridge().getWebView() != null) {
+            getBridge().getWebView().getSettings().setTextZoom(100);
+        }
 
         if (updateManager != null) {
             updateManager.onResume();
